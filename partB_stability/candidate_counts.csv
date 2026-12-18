@@ -1,0 +1,11 @@
+,original,strict
+[direct classifier] p >= 0.30,66,39
+[direct classifier]   + not oxide,56,33
+[direct classifier]   + E_hull <= 0.05 eV/atom,51,30
+[direct classifier]   + inside applicability domain,50,29
+[direct classifier]   + ICSD-observed,n/a,n/a
+[residual method] p >= 0.30,96,72
+[residual method]   + not oxide,96,72
+[residual method]   + E_hull <= 0.05 eV/atom,78,59
+[residual method]   + inside applicability domain,78,59
+[residual method]   + ICSD-observed,n/a,n/a

@@ -1,0 +1,136 @@
+python 3.13.18 | numpy 2.4.6 | pandas 2.2.3 | sklearn 1.6.1
+data 4604 features (4604, 132)
+
+Working ridge baseline (system folds, mean over repeats):
+MAE_nonmetals_ridge_q    0.573
+MAE_nonmetals_rf_nm      0.453
+MAE_nonmetals_rf_all     0.587
+MAE_all_ridge_all_q      0.743
+MAE_all_rf_all           0.466
+maxabs_ridge             5.816
+  n_est=100 max_features=0.33 min_leaf=1: MAE 0.455  AUC 0.967
+  n_est=100 max_features=0.33 min_leaf=3: MAE 0.464  AUC 0.965
+  n_est=100 max_features=0.67 min_leaf=1: MAE 0.454  AUC 0.966
+  n_est=100 max_features=0.67 min_leaf=3: MAE 0.462  AUC 0.965
+  n_est=100 max_features=1.0 min_leaf=1: MAE 0.456  AUC 0.965
+  n_est=100 max_features=1.0 min_leaf=3: MAE 0.464  AUC 0.964
+  n_est=300 max_features=0.33 min_leaf=1: MAE 0.452  AUC 0.967
+  n_est=300 max_features=0.33 min_leaf=3: MAE 0.463  AUC 0.966
+  n_est=300 max_features=0.67 min_leaf=1: MAE 0.452  AUC 0.966
+  n_est=300 max_features=0.67 min_leaf=3: MAE 0.460  AUC 0.965
+  n_est=300 max_features=1.0 min_leaf=1: MAE 0.453  AUC 0.966
+  n_est=300 max_features=1.0 min_leaf=3: MAE 0.461  AUC 0.965
+range of non-metal MAE across settings: 0.452 to 0.464
+
+Top 10 features for the non-metal gap regressor (MAE increase when permuted, eV):
+                             feature  regressor_MAE_increase
+      MagpieData mode CovalentRadius                  0.2125
+            MagpieData mode MeltingT                  0.1150
+MagpieData avg_dev Electronegativity                  0.0763
+           MagpieData mean GSbandgap                  0.0360
+      MagpieData mean CovalentRadius                  0.0288
+           MagpieData mean NdValence                  0.0280
+  MagpieData range Electronegativity                  0.0243
+        MagpieData avg_dev NpValence                  0.0213
+        MagpieData avg_dev NdValence                  0.0182
+                 MagpieData mean Row                  0.0179
+
+Top 10 for the metal/non-metal classifier (AUC drop):
+                           feature  classifier_AUC_drop
+         MagpieData mean NpValence               0.0065
+            MagpieData mean Column               0.0024
+          MagpieData mean MeltingT               0.0022
+MagpieData maximum MendeleevNumber               0.0019
+        MagpieData mean NpUnfilled               0.0016
+      MagpieData avg_dev NpValence               0.0013
+      MagpieData maximum NpValence               0.0013
+   MagpieData mean MendeleevNumber               0.0012
+         MagpieData maximum Column               0.0011
+          MagpieData mode MeltingT               0.0010
+
+By elemental property (summed):
+                   regressor_MAE_increase  classifier_AUC_drop
+property                                                      
+CovalentRadius                     0.2514               0.0013
+MeltingT                           0.1621               0.0064
+Electronegativity                  0.1247               0.0025
+NdValence                          0.0518               0.0013
+GSbandgap                          0.0468               0.0032
+NValence                           0.0347               0.0015
+Row                                0.0285               0.0007
+NpValence                          0.0277               0.0098
+applicability-domain threshold (95th percentile of leave-one-out mean distance to 5 nearest training compounds): 7.839
+
+Tier original (as submitted): ['Al', 'Ba', 'Br', 'Ca', 'Cl', 'Cr', 'Cu', 'F', 'Fe', 'K', 'Li', 'Mg', 'Mn', 'N', 'Na', 'Ni', 'O', 'P', 'S', 'Si', 'Sn', 'Sr', 'Ti', 'V', 'Zn', 'Zr']
+Tier strict (also drops Cr, Ni, V, Ba): ['Al', 'Br', 'Ca', 'Cl', 'Cu', 'F', 'Fe', 'K', 'Li', 'Mg', 'Mn', 'N', 'Na', 'O', 'P', 'S', 'Si', 'Sn', 'Sr', 'Ti', 'Zn', 'Zr']
+Materials Project table: (83989, 9) | columns: ['mpid', 'formula', 'e_hull', 'gap pbe', 'mu_b', 'elastic anisotropy', 'bulk modulus', 'shear modulus', 'e_form']
+NOTE: this Materials Project snapshot has no ICSD (experimentally observed) column; ICSD status is reported as unknown and the ICSD filter is skipped.
+columns used: formula e_hull e_form None
+rows dropped because the formula, e_hull or e_form is missing or invalid: 2 of 83989
+unique reduced formulas: 56750
+tier original: allowed-element compounds 6683; of these not in the experimental training set 6366; and with negative formation energy 6307
+   scored: 6307
+tier strict: allowed-element compounds 3748; of these not in the experimental training set 3556; and with negative formation energy 3509
+   scored: 3509
+
+Candidate counts by successive filter:
+                                                    original strict
+[direct classifier] p >= 0.30                             66     39
+[direct classifier]   + not oxide                         56     33
+[direct classifier]   + E_hull <= 0.05 eV/atom            51     30
+[direct classifier]   + inside applicability domain       50     29
+[direct classifier]   + ICSD-observed                    n/a    n/a
+[residual method] p >= 0.30                               96     72
+[residual method]   + not oxide                           96     72
+[residual method]   + E_hull <= 0.05 eV/atom              78     59
+[residual method]   + inside applicability domain         78     59
+[residual method]   + ICSD-observed                      n/a    n/a
+
+Top 30 (strict tier, chalcogenide/pnictide, E_hull<=0.05 eV/atom, inside applicability domain), ranked by direct classifier:
+   formula  pred_gap_eV  p_window_direct  p_window_residual  e_above_hull  e_form  ad_distance
+       SnS        1.319            0.620              0.680         0.000  -0.776        3.785
+    KTiPS5        1.819            0.580              0.395         0.000  -1.348        3.195
+  K4Ti3S14        1.747            0.553              0.444         0.000  -1.441        3.550
+     K3P11        2.263            0.517              0.174         0.000  -0.321        5.485
+  Ti(PS3)2        1.861            0.433              0.316         0.000  -1.031        4.366
+  Ti4P8S29        1.834            0.433              0.342         0.000  -0.976        4.631
+     Sn4P3        1.131            0.430              0.415         0.000  -0.035        3.566
+       SnP        1.177            0.430              0.453         0.027  -0.004        3.498
+      KPS3        2.464            0.430              0.061         0.000  -1.063        5.041
+   Ca7SiN6        2.150            0.427              0.171         0.000  -1.126        5.858
+K2Mn(PS3)2        1.988            0.423              0.181         0.000  -1.071        3.323
+     CaPS3        2.608            0.397              0.036         0.000  -1.455        6.468
+K3(Cu4S3)2        1.606            0.397              0.343         0.000  -0.729        4.424
+      K2P3        2.115            0.387              0.217         0.000  -0.442        6.397
+    KCu4S3        1.659            0.370              0.324         0.000  -0.658        4.487
+    KZn4P3        1.491            0.363              0.458         0.000  -0.299        6.047
+    Na3P11        2.333            0.357              0.114         0.000  -0.245        6.334
+      Ca2N        2.202            0.353              0.162         0.000  -0.872        5.754
+    ZrP2S7        2.014            0.350              0.187         0.000  -1.085        5.237
+  Zr(PS3)2        1.949            0.340              0.233         0.000  -1.107        5.052
+     CuP10        1.560            0.340              0.523         0.000  -0.048        4.563
+      NaP5        2.284            0.337              0.172         0.011  -0.180        6.546
+    ZrSnS3        1.686            0.333              0.550         0.000  -1.499        3.872
+   Cu2SnS3        1.416            0.317              0.615         0.000  -0.662        1.408
+K2Cu(PS3)3        2.239            0.317              0.109         0.000  -0.942        4.110
+       K3P        1.761            0.317              0.265         0.008  -0.213        6.873
+      MgP4        2.346            0.313              0.114         0.000  -0.310        6.349
+  K3CuP2S7        2.228            0.307              0.109         0.000  -1.111        3.802
+      K4P3        2.079            0.303              0.205         0.000  -0.380        6.959
+     MgPS3        2.709            0.297              0.025         0.000  -1.159        6.637
+
+Literature compounds, whole chemical system removed from training:
+  formula  measured_eV  compounds_removed_from_training  p_nonmetal  pred_gap_eV  abs_error_eV  signed_error_eV  p_window_direct  ad_distance  in_domain  measured_in_window
+      SnS        1.370                                2       1.000        1.308         0.062           -0.062            0.570        4.106       True                True
+  Cu2SnS3        1.060                                1       0.855        1.513         0.453            0.453            0.270        1.408       True                True
+Cu2FeSnS4        1.320                                0       0.745        1.514         0.194            0.194            0.195        6.398       True                True
+    FePS3        1.400                                1       0.655        1.749         0.349            0.349            0.165        4.184       True                True
+Cu2ZnSnS4        1.515                                0       0.985        1.920         0.405            0.405            0.265        1.325       True                True
+Cu2NiSnS4        1.700                                0       0.720        1.459         0.241           -0.241            0.175        2.734       True                True
+   ZnSnP2        1.683                                0       0.965        1.718         0.035            0.035            0.250        3.837       True                True
+     CuP2        1.500                                0       0.797        1.117         0.383           -0.383            0.160        3.928       True                True
+   BaZrS3        1.800                                0       0.860        2.324         0.524            0.524            0.090        3.952       True                True
+   SrZrS3        1.520                                0       0.820        2.297         0.777            0.777            0.075        4.000       True                True
+   CaZrS3        1.840                                0       0.755        2.267         0.427            0.427            0.120        3.899       True               False
+    MnPS3        2.790                                0       0.610        1.752         1.038           -1.038            0.185        3.671       True               False
+MAE = 0.407 eV | in-window base rate among these compounds: 0.833 | inside applicability domain: 12 of 12

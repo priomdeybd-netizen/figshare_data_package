@@ -1,0 +1,13 @@
+formula,measured_eV,compounds_removed_from_training,p_nonmetal,pred_gap_eV,abs_error_eV,signed_error_eV,p_window_direct,ad_distance,in_domain,measured_in_window
+SnS,1.37,2,1.0,1.308,0.062,-0.062,0.57,4.106,True,True
+Cu2SnS3,1.06,1,0.855,1.513,0.453,0.453,0.27,1.408,True,True
+Cu2FeSnS4,1.32,0,0.745,1.514,0.194,0.194,0.195,6.398,True,True
+FePS3,1.4,1,0.655,1.749,0.349,0.349,0.165,4.184,True,True
+Cu2ZnSnS4,1.515,0,0.985,1.92,0.405,0.405,0.265,1.325,True,True
+Cu2NiSnS4,1.7,0,0.72,1.459,0.241,-0.241,0.175,2.734,True,True
+ZnSnP2,1.683,0,0.965,1.718,0.035,0.035,0.25,3.837,True,True
+CuP2,1.5,0,0.797,1.117,0.383,-0.383,0.16,3.928,True,True
+BaZrS3,1.8,0,0.86,2.324,0.524,0.524,0.09,3.952,True,True
+SrZrS3,1.52,0,0.82,2.297,0.777,0.777,0.075,4.0,True,True
+CaZrS3,1.84,0,0.755,2.267,0.427,0.427,0.12,3.899,True,False
+MnPS3,2.79,0,0.61,1.752,1.038,-1.038,0.185,3.671,True,False
